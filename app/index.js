@@ -1,7 +1,9 @@
+// ter acesso as variaveis do arquivo .env (preparação de ambiente)
 require('dotenv').config();
 
+// biblioteca de servidor http, para trabalhar com apis
 const express = require('express');
-// const pool = require('./database/db');
+const pool = require('./database/db');
 const app = express();
 app.use(express.json());
 
@@ -18,3 +20,13 @@ app.listen(PORT, ()=> {
 });
 
 module.exports = app;
+
+// Teste do banco
+app.get('/db', async (req, res) => {
+    try{
+        const [rows] = await pool.query('SELECT 1 AS ok');
+        res.json({ db: 'ok', result: rows[0]});
+    }catch(err){
+        res.status(500).json({ db: 'erro', detail: err.message});
+    }
+});

@@ -1,0 +1,8 @@
+@baseurl = http://localhost:3000
+@Content-Type = application/json
+
+### 1) Healtcheck
+GET {{baseurl}}/
+
+### 2) Teste do banco
+GET {{baseurl}}/db
