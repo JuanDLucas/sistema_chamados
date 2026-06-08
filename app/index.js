@@ -4,6 +4,9 @@ require('dotenv').config();
 // biblioteca de servidor http, para trabalhar com apis
 const express = require('express');
 const pool = require('./database/db');
+const userRoutes = require('./routes/userRoutes');
+const authRoutes = require('./routes/authRoutes');
+
 const app = express();
 app.use(express.json());
 
@@ -30,3 +33,6 @@ app.get('/db', async (req, res) => {
         res.status(500).json({ db: 'erro', detail: err.message});
     }
 });
+
+app.use(userRoutes);
+app.use(authRoutes);
